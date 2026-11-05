@@ -16,7 +16,7 @@ class TaskExtractionService:
 
     def extract(self, user_input: str) -> TaskExtraction:
         wrapped_input = f"<user_input>\n{user_input}\n</user_input>"
-        return self._extractor.extract(self._prompt_loader.load("extract"), wrapped_input)
+        return self._extractor.extract(self._prompt_loader.load("extract_V01"), wrapped_input)
 
 
 def create_task_extraction_service() -> TaskExtractionService:
