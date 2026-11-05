@@ -1,0 +1,10 @@
+{"id": "M1_E1", "user_input": "lazem ab3at el report bokra", "expected_output": {"n_tasks": 1, "deadline_text": "bokra"}, "scenario": "M1", "difficulty": "easy", "split": "dev", "reviewed": false}
+{"id": "M1_E2", "user_input": "لازم أبعت التقرير بكرة", "expected_output": {"n_tasks": 1, "deadline_text": "بكرة"}, "scenario": "M1", "difficulty": "easy", "split": "dev", "reviewed": false}
+{"id": "M1_M1", "user_input": "fakkarni akalem el doctor el sa3a 5", "expected_output": {"n_tasks": 1, "start_time_text": "el sa3a 5"}, "scenario": "M1", "difficulty": "medium", "split": "dev", "reviewed": false}
+{"id": "M1_M2", "user_input": "افتكرني أكلم الدكتور الساعة ٥", "expected_output": {"n_tasks": 1, "start_time_text": "الساعة ٥"}, "scenario": "M1", "difficulty": "medium", "split": "dev", "reviewed": false}
+{"id": "M1_M3", "user_input": "أنضف الشقة كل يوم جمعة", "expected_output": {"n_tasks": 1, "is_recurring": true, "recurrence_text": "كل يوم جمعة"}, "scenario": "M1", "difficulty": "medium", "split": "dev", "reviewed": false}
+{"id": "M1_H1", "user_input": "عايز أذاكر ساعتين وبعدين أروح الجيم", "expected_output": {"n_tasks": 2, "tasks": [{"estimated_duration_minutes": 120}, {"estimated_duration_minutes": null}]}, "scenario": "M1", "difficulty": "hard", "split": "dev", "reviewed": false}
+{"id": "M1_H2", "user_input": "need to send الفاتورة to Hana by tmrw", "expected_output": {"n_tasks": 1, "deadline_text": "tomorrow"}, "scenario": "M1", "difficulty": "hard", "split": "dev", "reviewed": false}
+{"id": "M1_H3", "user_input": "urgent: ادفع الإيجار النهارده", "expected_output": {"n_tasks": 1, "urgency": "high", "deadline_text": "النهارده"}, "scenario": "M1", "difficulty": "hard", "split": "dev", "reviewed": false}
+{"id": "M1_H4", "user_input": "مفيش استعجال، رتب الكتب لما تفضى", "expected_output": {"n_tasks": 1, "urgency": "low"}, "scenario": "M1", "difficulty": "hard", "split": "dev", "reviewed": false}
+{"id": "M1_H5", "user_input": "أنا تعبان النهارده", "expected_output": {"n_tasks": 0, "clarification_needed": true}, "scenario": "M1", "difficulty": "hard", "split": "holdout", "reviewed": false}
