@@ -3,7 +3,12 @@ from typing import Optional
 
 from pydantic import BaseModel, Field, ConfigDict
 
-
+class ExtractRequest(BaseModel):
+    text: str = Field(
+        description="The text to extract tasks from."
+    )
+    
+    
 class Category(str, Enum):
     WORK = "work"
     STUDY = "study"
