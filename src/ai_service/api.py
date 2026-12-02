@@ -11,7 +11,6 @@ from .settings import LLMSettings
 logger = logging.getLogger(__name__)
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = LLMSettings.from_environment()
@@ -21,9 +20,7 @@ async def lifespan(app: FastAPI):
     app.state.task_extraction_service = create_task_extraction_service()
     yield
 
-
 app = FastAPI(title="AI Service API", lifespan=lifespan)
-
 
 async def verify_api_key(
     request: Request,
@@ -37,10 +34,8 @@ async def verify_api_key(
             headers={"WWW-Authenticate": "ApiKey"},
         )
 
-
 def get_task_extraction_service(request: Request) -> TaskExtractionService:
     return request.app.state.task_extraction_service
-
 
 @app.post(
     "/extract_tasks",
