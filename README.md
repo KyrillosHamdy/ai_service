@@ -53,4 +53,4 @@ curl -X POST http://127.0.0.1:8000/extract_tasks \
 The interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
 ## Status
-- This service is a part of my graduation project and it is still under the development process.
+This service is under active development as part of the graduation project.
