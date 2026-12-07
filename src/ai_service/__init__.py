@@ -1,4 +1,4 @@
 
-from .chains import main
+from .extraction import main
 
 __all__ = ["main"]

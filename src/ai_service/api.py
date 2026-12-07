@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, Request, HTTPException, status
 from fastapi.security import APIKeyHeader
 
-from .chains import TaskExtractionService, create_task_extraction_service
+from .extraction import TaskExtractionService, create_task_extraction_service
 from .schemas import TaskExtraction, ExtractRequest
 from .settings import LLMSettings
 

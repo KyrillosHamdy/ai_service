@@ -289,7 +289,7 @@ def main():
     args = parser.parse_args()
 
     # Import here so evaluation functions can be tested independently.
-    from ai_service.chains import extract_tasks
+    from ai_service.extraction import extract_tasks
 
     # ---------------------------------------------------------
     # Load and validate dataset
