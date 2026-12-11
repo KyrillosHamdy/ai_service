@@ -4,9 +4,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, Request, HTTPException, status
 from fastapi.security import APIKeyHeader
 
-from .extraction import TaskExtractionService, create_task_extraction_service
+from .extraction_service import TaskExtractionService, create_task_extraction_service
 from .schemas import TaskExtraction, ExtractRequest
-from .settings import LLMSettings
+from .config import LLMSettings
 
 logger = logging.getLogger(__name__)
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)

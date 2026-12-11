@@ -1,6 +1,6 @@
 import unittest
 
-from ai_service.extraction import TaskExtractionService, extract_tasks
+from ai_service.extraction_service import TaskExtractionService, extract_tasks
 from ai_service.schemas import ExtractedTask, TaskExtraction
 
 

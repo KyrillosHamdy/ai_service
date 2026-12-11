@@ -1,10 +1,10 @@
 import argparse
 import time
 
-from .llm import OpenAITaskExtractor, TaskExtractor
+from .extractor import OpenAITaskExtractor, TaskExtractor
 from .prompts import FilePromptLoader, PromptLoader
 from .schemas import TaskExtraction
-from .settings import LLMSettings
+from .config import LLMSettings
 
 
 class TaskExtractionService:

@@ -3,7 +3,7 @@ from typing import Protocol
 from openai import OpenAI
 
 from .schemas import TaskExtraction
-from .settings import LLMSettings
+from .config import LLMSettings
 
 
 class TaskExtractor(Protocol):

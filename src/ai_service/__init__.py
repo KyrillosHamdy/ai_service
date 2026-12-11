@@ -1,4 +1,4 @@
 
-from .extraction import main
+from .extraction_service import main
 
 __all__ = ["main"]
