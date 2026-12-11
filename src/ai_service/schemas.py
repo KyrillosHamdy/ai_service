@@ -8,7 +8,12 @@ class ExtractRequest(BaseModel):
         description="The text to extract tasks from."
     )
     
-    
+class DecisionRequest(BaseModel):
+    current_schedule: list[ExtractedTask]
+    new_task: list[ExtractedTask]
+    productivity_analysis: Optional[str]
+    user_preferences: list[str]   
+     
 class Category(str, Enum):
     WORK = "work"
     STUDY = "study"
