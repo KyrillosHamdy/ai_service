@@ -1,8 +1,8 @@
-import json
+from typing import Any
 
 from .decision_maker import DecisionMaker, OpenAIDecisionMaker
 from .prompts import FilePromptLoader, PromptLoader
-from .schemas import ExtractedTask
+from .schemas import DecisionResponse
 from .config import LLMSettings
 
 
@@ -11,8 +11,7 @@ class DecisionMakingService:
         self._decision_maker = decision_maker
         self._prompt_loader = prompt_loader
     
-    def make_decision(self, decision_input: json) -> ExtractedTask:
-        decision_input = decision_input
+    def make_decision(self, decision_input: dict[str, Any]) -> DecisionResponse:
         system_prompt = self._prompt_loader.load("decision_making_V01")
         return self._decision_maker.make_decision(system_prompt, decision_input)
 
@@ -21,5 +20,7 @@ def create_decision_making_service() -> DecisionMakingService:
         OpenAIDecisionMaker(LLMSettings.from_environment()), FilePromptLoader()
     )
 
-def make_decision(decision_input: json, service: DecisionMakingService) -> ExtractedTask:
+def make_decision(
+    decision_input: dict[str, Any], service: DecisionMakingService | None = None
+) -> DecisionResponse:
     return (service or create_decision_making_service()).make_decision(decision_input)

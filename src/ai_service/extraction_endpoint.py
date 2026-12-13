@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, Request, HTTPException, status
 from fastapi.security import APIKeyHeader
 
-from .extraction_service import TaskExtractionService, create_task_extraction_service
+from .extraction_service import TaskExtractionService, create_task_extraction_service, resolve_date
 from .schemas import TaskExtraction, ExtractRequest
 from .config import LLMSettings
 
@@ -47,7 +47,12 @@ def extract_tasks_endpoint(
     service: TaskExtractionService = Depends(get_task_extraction_service),
 ):
     try:
-        return service.extract(body.text)
+        extracted_tasks = service.extract(body.text)
+        for task in extracted_tasks.tasks:
+            if task.deadline_text:
+                task.deadline_text = resolve_date(task.deadline_text)
+        return extracted_tasks
+    
     except Exception:
         logger.exception("Task extraction failed")
         raise HTTPException(

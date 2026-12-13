@@ -1,5 +1,7 @@
 import argparse
 import time
+import dateparser
+from datetime import datetime
 
 from .extractor import OpenAITaskExtractor, TaskExtractor
 from .prompts import FilePromptLoader, PromptLoader
@@ -30,6 +32,16 @@ def extract_tasks(user_input: str, service: TaskExtractionService | None = None)
     """Extract structured tasks from natural-language input."""
     return (service or create_task_extraction_service()).extract(user_input)
 
+
+def resolve_date(deadline_text: str, timezone: str = "Africa/Cairo") -> datetime | None:
+    parsed = dateparser.parse(
+        deadline_text,
+        settings={
+            "TIMEZONE": timezone,
+            "RETURN_AS_TIMEZONE_AWARE": True,
+        },
+    )
+    return parsed
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract structured tasks from text.")

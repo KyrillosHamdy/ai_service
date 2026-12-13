@@ -5,7 +5,7 @@ from fastapi import FastAPI, Depends, Request, HTTPException, status
 from fastapi.security import APIKeyHeader
 
 from .decision_service import DecisionMakingService, create_decision_making_service
-from .schemas import TaskExtraction, DecisionRequest
+from .schemas import DecisionRequest, DecisionResponse
 from .config import LLMSettings
 
 logger = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ def get_decision_making_service(request: Request) -> DecisionMakingService:
 
 @app.post(
     "/make_decision",
-    response_model=TaskExtraction,
+    response_model=DecisionResponse,
     dependencies=[Depends(verify_api_key)]
 )
 def make_decision_endpoint(
@@ -47,7 +47,7 @@ def make_decision_endpoint(
     service: DecisionMakingService = Depends(get_decision_making_service),
 ):
     try:
-        return service.make_decision(body.decision_input)
+        return service.make_decision(body.model_dump())
     except Exception:
         logger.exception("Decision making failed")
         raise HTTPException(

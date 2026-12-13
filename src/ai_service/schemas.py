@@ -8,12 +8,6 @@ class ExtractRequest(BaseModel):
         description="The text to extract tasks from."
     )
     
-class DecisionRequest(BaseModel):
-    current_schedule: list[ExtractedTask]
-    new_task: list[ExtractedTask]
-    productivity_analysis: Optional[str]
-    user_preferences: list[str]   
-     
 class Category(str, Enum):
     WORK = "work"
     STUDY = "study"
@@ -70,6 +64,25 @@ class ExtractedTask(BaseModel):
     recurrence_text: Optional[str] = None
 
     completion_criteria: Optional[str] = None
+
+
+class DecisionRequest(BaseModel):
+    """Context and newly extracted tasks for the decision layer."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    current_schedule: list[ExtractedTask] = Field(default_factory=list)
+    new_extracted_tasks: list[ExtractedTask] = Field(default_factory=list)
+    productivity_analysis: Optional[str] = None
+    user_preferences: list[str] = Field(default_factory=list)
+
+
+class DecisionResponse(BaseModel):
+    """Decision-layer evaluation of the newly extracted tasks only."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    new_extracted_tasks: list[ExtractedTask] = Field(default_factory=list)
 
 
 class TaskExtraction(BaseModel):

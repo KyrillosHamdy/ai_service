@@ -1,14 +1,14 @@
 import json
-from typing import Protocol
+from typing import Any, Protocol
 
 from openai import OpenAI
 
-from .schemas import ExtractedTask
+from .schemas import DecisionResponse
 from .config import LLMSettings
 
 
 class DecisionMaker(Protocol):
-    def make_decision(self, system_prompt: str, input: str) -> ExtractedTask:
+    def make_decision(self, system_prompt: str, decision_input: dict[str, Any]) -> DecisionResponse:
         """Make a decision based on the system prompt and input."""
 
 class OpenAIDecisionMaker:
@@ -21,14 +21,16 @@ class OpenAIDecisionMaker:
             max_retries=config.max_retries,
         )
 
-    def make_decision(self, system_prompt: str, decision_input: json) -> ExtractedTask:
+    def make_decision(
+        self, system_prompt: str, decision_input: dict[str, Any]
+    ) -> DecisionResponse:
         response = self._client.chat.completions.parse(
             model=self._config.model,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": json.dumps(decision_input)},
             ],
-            response_format=ExtractedTask,
+            response_format=DecisionResponse,
             temperature=self._config.temperature,
             max_tokens=self._config.max_tokens,
         )
